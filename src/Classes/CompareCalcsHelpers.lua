@@ -140,7 +140,7 @@ end
 -- Get breakdown text lines for a build's actor
 function M.GetBreakdownLines(sectionData, build)
 	if not sectionData.breakdown then return nil end
-	local calcsActor = build.calcsTab and build.calcsTab.calcsEnv and build.calcsTab.calcsEnv.player
+	local calcsActor = build.calcsTab and build.calcsTab:GetCalcsEnv() and build.calcsTab:GetCalcsEnv().player
 	if not calcsActor or not calcsActor.breakdown then return nil end
 
 	local breakdown
@@ -167,10 +167,10 @@ end
 function M.DrawCalcsTooltip(tooltip, primaryBuild, primaryLabel, colData, rowLabel, rowX, rowY, rowW, rowH, vp, compareEntry)
 	if tooltip:CheckForUpdate(colData, rowLabel) then
 		-- Get calcsEnv actors (these have breakdown data populated)
-		local primaryCalcsActor = primaryBuild.calcsTab and primaryBuild.calcsTab.calcsEnv
-			and primaryBuild.calcsTab.calcsEnv.player
-		local compareCalcsActor = compareEntry.calcsTab and compareEntry.calcsTab.calcsEnv
-			and compareEntry.calcsTab.calcsEnv.player
+		local primaryCalcsActor = primaryBuild.calcsTab and primaryBuild.calcsTab:GetCalcsEnv()
+			and primaryBuild.calcsTab:GetCalcsEnv().player
+		local compareCalcsActor = compareEntry.calcsTab and compareEntry.calcsTab:GetCalcsEnv()
+			and compareEntry.calcsTab:GetCalcsEnv().player
 
 		local primaryActor = primaryCalcsActor or (primaryBuild.calcsTab.mainEnv and primaryBuild.calcsTab.mainEnv.player)
 		local compareActor = compareCalcsActor or (compareEntry.calcsTab.mainEnv and compareEntry.calcsTab.mainEnv.player)
@@ -353,8 +353,8 @@ end
 
 -- Draw a breakdown panel for a single build's SkillBuffs or SkillDebuffs,
 function M.DrawSkillBreakdownPanel(build, breakdownKey, label, cellX, cellY, cellW, cellH, vp)
-	local player = build.calcsTab and build.calcsTab.calcsEnv
-		and build.calcsTab.calcsEnv.player
+	local player = build.calcsTab and build.calcsTab:GetCalcsEnv()
+		and build.calcsTab:GetCalcsEnv().player
 	if not player or not player.breakdown then return end
 
 	local breakdown = player.breakdown[breakdownKey]

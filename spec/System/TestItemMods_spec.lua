@@ -558,7 +558,7 @@ describe("TetsItemMods", function()
 		build.skillsTab:PasteSocketGroup("Arc 20/0  1\nHerald of Thunder 20/0  1\n")
 		runCallback("OnFrame")
 		
-		assert.are.equals(0.5, build.calcsTab.calcsOutput.LightningEffMult)
+		assert.are.equals(0.5, build.calcsTab:GetCalcsOutput().LightningEffMult)
 				
 		build.configTab.input.customMods = [[
 		Nearby Enemies have Cold Exposure while you are affected by Herald of Ice
@@ -568,14 +568,14 @@ describe("TetsItemMods", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(0.6, build.calcsTab.calcsOutput.LightningEffMult)
+		assert.are.equals(0.6, build.calcsTab:GetCalcsOutput().LightningEffMult)
 	end)
 	
 	it("Enemy self curse effect", function()
 		build.skillsTab:PasteSocketGroup("Arc 20/0  1\nConductivity 14/0  1\n")
 		runCallback("OnFrame")
 		
-		assert.are.equals(0.8, build.calcsTab.calcsOutput.LightningEffMult)
+		assert.are.equals(0.8, build.calcsTab:GetCalcsOutput().LightningEffMult)
 				
 		build.configTab.input.customMods = [[
 		Nearby Enemies have 20% increased Effect of Curses on them
@@ -583,15 +583,15 @@ describe("TetsItemMods", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(0.86, build.calcsTab.calcsOutput.LightningEffMult)
+		assert.are.equals(0.86, build.calcsTab:GetCalcsOutput().LightningEffMult)
 	end)
 	
 	it("Max charges with conditional mod", function() -- see #9442
 		build.skillsTab:PasteSocketGroup("Grace 20/20  1\n")
 		runCallback("OnFrame")
 		
-		local baseFrenzyChargesMax = build.calcsTab.calcsOutput.FrenzyChargesMax
-		local baseEnduranceChargesMax = build.calcsTab.calcsOutput.EnduranceChargesMax
+		local baseFrenzyChargesMax = build.calcsTab:GetCalcsOutput().FrenzyChargesMax
+		local baseEnduranceChargesMax = build.calcsTab:GetCalcsOutput().EnduranceChargesMax
 		
 		build.configTab.input.customMods = [[
 			+1 to Maximum Frenzy Charges while affected by Grace
@@ -599,8 +599,8 @@ describe("TetsItemMods", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(baseFrenzyChargesMax + 1, build.calcsTab.calcsOutput.FrenzyChargesMax)
-		assert.are.equals(baseEnduranceChargesMax, build.calcsTab.calcsOutput.EnduranceChargesMax)
+		assert.are.equals(baseFrenzyChargesMax + 1, build.calcsTab:GetCalcsOutput().FrenzyChargesMax)
+		assert.are.equals(baseEnduranceChargesMax, build.calcsTab:GetCalcsOutput().EnduranceChargesMax)
 		
 		build.configTab.input.customMods = [[
 			Your Maximum Endurance Charges is equal to your Maximum Frenzy Charges
@@ -609,8 +609,8 @@ describe("TetsItemMods", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(baseFrenzyChargesMax + 1, build.calcsTab.calcsOutput.FrenzyChargesMax)
-		assert.are.equals(baseEnduranceChargesMax + 1, build.calcsTab.calcsOutput.EnduranceChargesMax)
+		assert.are.equals(baseFrenzyChargesMax + 1, build.calcsTab:GetCalcsOutput().FrenzyChargesMax)
+		assert.are.equals(baseEnduranceChargesMax + 1, build.calcsTab:GetCalcsOutput().EnduranceChargesMax)
 	end)
 
 	it("adds life recoup to energy shield recoup", function()
@@ -622,10 +622,10 @@ describe("TetsItemMods", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(20, build.calcsTab.calcsOutput.LifeRecoup)
-		assert.are.equals(20, build.calcsTab.calcsOutput.EnergyShieldRecoup)
-		assert.are.equals(10, build.calcsTab.calcsOutput.PhysicalLifeRecoup)
-		assert.are.equals(10, build.calcsTab.calcsOutput.PhysicalEnergyShieldRecoup)
+		assert.are.equals(20, build.calcsTab:GetCalcsOutput().LifeRecoup)
+		assert.are.equals(20, build.calcsTab:GetCalcsOutput().EnergyShieldRecoup)
+		assert.are.equals(10, build.calcsTab:GetCalcsOutput().PhysicalLifeRecoup)
+		assert.are.equals(10, build.calcsTab:GetCalcsOutput().PhysicalEnergyShieldRecoup)
 	end)
 	
 	it("shows a fallback tooltip when an item's base is no longer supported", function()

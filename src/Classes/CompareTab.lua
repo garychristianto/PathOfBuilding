@@ -2335,8 +2335,8 @@ function CompareTabClass:LayoutCalcsSkillControls(vp, compareEntry)
 
 	-- Account for text info lines (Aura/Buffs, Combat Buffs, Curses) + separator
 	local textLinesHeight = 2 -- padding before text
-	local primaryEnv = self.primaryBuild.calcsTab and self.primaryBuild.calcsTab.calcsEnv
-	local compareEnv = compareEntry.calcsTab and compareEntry.calcsTab.calcsEnv
+	local primaryEnv = self.primaryBuild.calcsTab and self.primaryBuild.calcsTab:GetCalcsEnv()
+	local compareEnv = compareEntry.calcsTab and compareEntry.calcsTab:GetCalcsEnv()
 	local primaryOutput = primaryEnv and primaryEnv.player and primaryEnv.player.output
 	local compareOutput = compareEnv and compareEnv.player and compareEnv.player.output
 	if primaryOutput or compareOutput then
@@ -4643,8 +4643,8 @@ end
 
 function CompareTabClass:DrawCalcs(vp, compareEntry)
 	-- Use calcsEnv for both values and tooltips (has breakdown data + respects Calcs skill selection)
-	local primaryEnv = self.primaryBuild.calcsTab.calcsEnv
-	local compareEnv = compareEntry.calcsTab and compareEntry.calcsTab.calcsEnv
+	local primaryEnv = self.primaryBuild.calcsTab:GetCalcsEnv()
+	local compareEnv = compareEntry.calcsTab and compareEntry.calcsTab:GetCalcsEnv()
 	if not primaryEnv or not compareEnv then return end
 	local primaryActor = (self.primaryBuild.calcsTab.input.showMinion and primaryEnv.minion) or primaryEnv.player
 	local compareActor = (compareEntry.calcsTab.input.showMinion and compareEnv.minion) or compareEnv.player

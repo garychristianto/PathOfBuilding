@@ -161,7 +161,7 @@ function CalcSectionClass:Draw(viewPort, noTooltip)
 	local x, y = self:GetPos()
 	local width, height = self:GetSize()
 	local cursorX, cursorY = GetCursorPos()
-	local actor = self.calcsTab.input.showMinion and self.calcsTab.calcsEnv.minion or self.calcsTab.calcsEnv.player
+	local actor = self.calcsTab.input.showMinion and self.calcsTab:GetCalcsEnv().minion or self.calcsTab:GetCalcsEnv().player
 	-- Draw border and background
 	SetDrawLayer(nil, -10)
 	SetDrawColor(self.colour)

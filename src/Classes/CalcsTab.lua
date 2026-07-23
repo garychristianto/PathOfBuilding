@@ -373,7 +373,10 @@ function CalcsTabClass:SetDisplayStat(displayData, pin)
 end
 
 function CalcsTabClass:CheckFlag(obj, actor)
-	actor = actor or (self.input.showMinion and self.calcsEnv.minion or self.calcsEnv.player)
+	if not actor then
+		local calcsEnv = self:GetCalcsEnv()
+		actor = self.input.showMinion and calcsEnv.minion or calcsEnv.player
+	end
 	local skillFlags = actor.mainSkill.skillFlags
 	if obj.flag and not skillFlags[obj.flag] then
 		return
@@ -385,7 +388,7 @@ function CalcsTabClass:CheckFlag(obj, actor)
 			end
 		end
 	end
-	if obj.playerFlag and not self.calcsEnv.player.mainSkill.skillFlags[obj.playerFlag] then
+	if obj.playerFlag and not self:GetCalcsEnv().player.mainSkill.skillFlags[obj.playerFlag] then
 		return
 	end
 	if obj.notFlag and skillFlags[obj.notFlag] then
@@ -435,19 +438,12 @@ function CalcsTabClass:BuildOutput()
 		node.finalModList = node.modList
 	end
 
+	-- The CALCS pass and the two calculator base passes are built on demand instead; nothing
+	-- reads them in this frame, so building them here cost 3 extra engine passes per edit.
+	self.calcsEnv, self.nodeCalculator, self.miscCalculator = nil, nil, nil
+
 	self.mainEnv = self.calcs.buildOutput(self.build, "MAIN")
 	self.mainOutput = self.mainEnv.player.output
-	self.calcsEnv = self.calcs.buildOutput(self.build, "CALCS")
-	self.calcsOutput = self.calcsEnv.player.output
-
-	if self.displayData then
-		self.controls.breakdown:SetBreakdownData()
-		self.controls.breakdown:SetBreakdownData(self.displayData, self.displayPinned)
-	end
-	
-	-- Retrieve calculator functions
-	self.nodeCalculator = { self.calcs.getNodeCalculator(self.build) }
-	self.miscCalculator = { self.calcs.getMiscCalculator(self.build) }
 end
 
 -- Controls the coroutine that calculates node power
@@ -736,11 +732,35 @@ function CalcsTabClass:CalculateCombinedOffDefStat(original, modified)
 	return dpsIncr / modifiedDps, defence
 end
 
+-- The CALCS pass differs from MAIN (it honours the tab's buff-mode dropdown) and is the only
+-- pass that builds breakdown data, so it can't be aliased to mainEnv. It is only ever read by
+-- this tab and by CompareTab, so build it on first read and memoise it per outputRevision.
+function CalcsTabClass:GetCalcsEnv()
+	if not self.calcsEnv then
+		self.calcsEnv = self.calcs.buildOutput(self.build, "CALCS")
+		if self.displayData then
+			self.controls.breakdown:SetBreakdownData()
+			self.controls.breakdown:SetBreakdownData(self.displayData, self.displayPinned)
+		end
+	end
+	return self.calcsEnv
+end
+
+function CalcsTabClass:GetCalcsOutput()
+	return self:GetCalcsEnv().player.output
+end
+
 function CalcsTabClass:GetNodeCalculator()
+	if not self.nodeCalculator then
+		self.nodeCalculator = { self.calcs.getNodeCalculator(self.build) }
+	end
 	return unpack(self.nodeCalculator)
 end
 
 function CalcsTabClass:GetMiscCalculator()
+	if not self.miscCalculator then
+		self.miscCalculator = { self.calcs.getMiscCalculator(self.build) }
+	end
 	return unpack(self.miscCalculator)
 end
 

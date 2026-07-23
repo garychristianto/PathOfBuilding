@@ -161,8 +161,8 @@ describe("TestAttacks", function()
 
 		-- Unlike PoE 2, PoE 1 penetration can lower resistance below zero:
 		-- 50% of hits use 0% resistance and 50% use -100% resistance.
-		assert.are.equals(1.5, build.calcsTab.calcsOutput.FireEffMult)
-		local breakdownText = table.concat(build.calcsTab.calcsEnv.player.breakdown.FireEffMult, "\n")
+		assert.are.equals(1.5, build.calcsTab:GetCalcsOutput().FireEffMult)
+		local breakdownText = table.concat(build.calcsTab:GetCalcsEnv().player.breakdown.FireEffMult, "\n")
 		assert.is_truthy(breakdownText:match("inverted hit"))
 		assert.is_truthy(breakdownText:match("weighted average"))
 	end)
